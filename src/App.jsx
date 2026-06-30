@@ -41,6 +41,7 @@ const App = () => {
     setProduct(list[index]);
   };
 
+  const saveProduct = () => {};
   return (
     <div className="bg-slate-100 p-8 m-h-screen flex justify-center items-start">
       <div className="w-8/12 bg-white p-4 rounded relative">
@@ -132,13 +133,13 @@ const App = () => {
             onSubmit={handleSubmit}
             className=" animate__animated animate__zoomIn animate__faster absolute top-28  left-40  mx-auto mt-8 max-w-3xl rounded-xl bg-white p-6 shadow-lg"
           >
-            {editIndex ? (
+            {editIndex === null ? (
               <h2 className="mb-6 text-2xl text-center font-semibold text-gray-800">
-                Edit Product
+                Add New Product
               </h2>
             ) : (
               <h2 className="mb-6 text-2xl text-center font-semibold text-gray-800">
-                Add New Product
+                Edit Product
               </h2>
             )}
             <button
@@ -232,19 +233,19 @@ const App = () => {
                 Cancel
               </button>
 
-              {editIndex ? (
-                <button
-                  type="submit"
-                  className="rounded-lg bg-blue-600 px-5 py-2 font-medium text-white shadow-md transition hover:bg-blue-700"
-                >
-                  Save Product
-                </button>
-              ) : (
+              {editIndex === null ? (
                 <button
                   type="submit"
                   className="rounded-lg bg-indigo-600 px-5 py-2 font-medium text-white shadow-md transition hover:bg-blue-700"
                 >
                   Add Product
+                </button>
+              ) : (
+                <button
+                  type="submit"
+                  className="rounded-lg bg-blue-600 px-5 py-2 font-medium text-white shadow-md transition hover:bg-blue-700"
+                >
+                  Save Product
                 </button>
               )}
             </div>
