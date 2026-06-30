@@ -4,6 +4,7 @@ import "remixicon/fonts/remixicon.css";
 
 const App = () => {
   const [open, setOpen] = useState(false);
+  const [editIndex, setEditIndex] = useState(null);
   const productModel = {
     product: "",
     price: "",
@@ -33,6 +34,13 @@ const App = () => {
     backup.splice(index, 1);
     setList(backup);
   };
+
+  const handleEdit = (index) => {
+    setOpen(true);
+    setEditIndex(index);
+    setProduct(list[index]);
+  };
+
   return (
     <div className="bg-slate-100 p-8 m-h-screen flex justify-center items-start">
       <div className="w-8/12 bg-white p-4 rounded relative">
@@ -80,7 +88,10 @@ const App = () => {
 
             <tbody className="divide-y divide-gray-200">
               {list.map((item, index) => (
-                <tr className="hover:bg-gray-50 transition duration-200" key={index}>
+                <tr
+                  className="hover:bg-gray-50 transition duration-200"
+                  key={index}
+                >
                   <td className="px-6 py-4 font-medium">{index + 1}</td>
                   <td className="px-6 py-4">{item.product}</td>
                   <td className="px-6 py-4">₹{item.price}</td>
@@ -95,7 +106,10 @@ const App = () => {
 
                   <td className="px-6 py-4">
                     <div className="flex justify-center gap-2">
-                      <button className="rounded-lg bg-blue-500 px-3 py-1.5 text-sm font-medium text-white transition hover:bg-blue-600">
+                      <button
+                        onClick={() => handleEdit(index)}
+                        className="rounded-lg bg-blue-500 px-3 py-1.5 text-sm font-medium text-white transition hover:bg-blue-600"
+                      >
                         Edit
                       </button>
 
@@ -118,9 +132,15 @@ const App = () => {
             onSubmit={handleSubmit}
             className=" animate__animated animate__zoomIn animate__faster absolute top-28  left-40  mx-auto mt-8 max-w-3xl rounded-xl bg-white p-6 shadow-lg"
           >
-            <h2 className="mb-6 text-2xl text-center font-semibold text-gray-800">
-              Add New Product
-            </h2>
+            {editIndex ? (
+              <h2 className="mb-6 text-2xl text-center font-semibold text-gray-800">
+                Edit Product
+              </h2>
+            ) : (
+              <h2 className="mb-6 text-2xl text-center font-semibold text-gray-800">
+                Add New Product
+              </h2>
+            )}
             <button
               onClick={() => setOpen(false)}
               className="absolute top-5 right-3"
@@ -212,12 +232,21 @@ const App = () => {
                 Cancel
               </button>
 
-              <button
-                type="submit"
-                className="rounded-lg bg-blue-600 px-5 py-2 font-medium text-white shadow-md transition hover:bg-blue-700"
-              >
-                Save Product
-              </button>
+              {editIndex ? (
+                <button
+                  type="submit"
+                  className="rounded-lg bg-blue-600 px-5 py-2 font-medium text-white shadow-md transition hover:bg-blue-700"
+                >
+                  Save Product
+                </button>
+              ) : (
+                <button
+                  type="submit"
+                  className="rounded-lg bg-indigo-600 px-5 py-2 font-medium text-white shadow-md transition hover:bg-blue-700"
+                >
+                  Add Product
+                </button>
+              )}
             </div>
           </form>
         )}
