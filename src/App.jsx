@@ -41,7 +41,21 @@ const App = () => {
     setProduct(list[index]);
   };
 
-  const saveProduct = () => {};
+  const saveProduct = (e) => {
+    e.preventDefault();
+    const backup = [...list];
+    backup[editIndex] = product;
+    setList(backup);
+    setProduct(productModel);
+    setOpen(false);
+    setEditIndex(null);
+  };
+
+  const close = () => {
+    setOpen(false);
+    setEditIndex(null);
+    setProduct(productModel);
+  };
   return (
     <div className="bg-slate-100 p-8 m-h-screen flex justify-center items-start">
       <div className="w-8/12 bg-white p-4 rounded relative">
@@ -130,7 +144,7 @@ const App = () => {
 
         {open && (
           <form
-            onSubmit={handleSubmit}
+            onSubmit={editIndex === null ? handleSubmit : saveProduct}
             className=" animate__animated animate__zoomIn animate__faster absolute top-28  left-40  mx-auto mt-8 max-w-3xl rounded-xl bg-white p-6 shadow-lg"
           >
             {editIndex === null ? (
@@ -142,10 +156,7 @@ const App = () => {
                 Edit Product
               </h2>
             )}
-            <button
-              onClick={() => setOpen(false)}
-              className="absolute top-5 right-3"
-            >
+            <button onClick={close} className="absolute top-5 right-3">
               <i className="ri-close-circle-fill"></i>
             </button>
 
